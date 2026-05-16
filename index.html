@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweeti Mehndi Designs</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --red: #C0392B;
+    --red-dark: #922B21;
+    --red-light: #FADBD8;
+    --gold: #D4AC0D;
+    --gold-light: #F9E79F;
+    --cream: #FDF6EC;
+    --dark: #2C1810;
+    --text: #4A2C17;
+    --muted: #8B5E3C;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 999;
+    background: rgba(192,57,43,0.97);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem;
+    height: 64px;
+    border-bottom: 2px solid var(--gold);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    color: #fff;
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+  }
+  .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+  .nav-links a {
+    color: #ffe8e0;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #7B241C 0%, #C0392B 50%, #922B21 100%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 100px 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Cpath d='M30 0c16.569 0 30 13.431 30 30 0 16.569-13.431 30-30 30C13.431 60 0 46.569 0 30 0 13.431 13.431 0 30 0zm0 4C15.641 4 4 15.641 4 30c0 14.359 11.641 26 26 26 14.359 0 26-11.641 26-26C56 15.641 44.359 4 30 4zm0 6c11.046 0 20 8.954 20 20s-8.954 20-20 20S10 41.046 10 30 18.954 10 30 10z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.4;
+  }
+
+  .hero-badge {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,215,0,0.5);
+    color: var(--gold-light);
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 20px;
+    border-radius: 50px;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    position: relative;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+  .hero h1 em {
+    color: var(--gold-light);
+    font-style: italic;
+  }
+
+  .hero p {
+    color: rgba(255,255,255,0.85);
+    font-size: 1.1rem;
+    max-width: 540px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    position: relative;
+  }
+
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; position: relative; }
+
+  .btn-primary {
+    background: var(--gold);
+    color: #2C1810;
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border: none; cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(212,172,13,0.4);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(212,172,13,0.5); }
+
+  .btn-outline {
+    background: transparent;
+    color: #fff;
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border: 2px solid rgba(255,255,255,0.6);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.12); }
+
+  /* ─── SECTION COMMON ─── */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    display: inline-block;
+    background: var(--red-light);
+    color: var(--red-dark);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    border-radius: 50px;
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--dark);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+  .section-sub {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+
+  /* ─── SERVICES ─── */
+  #services { background: #fff; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+  .service-card {
+    background: var(--cream);
+    border: 1.5px solid #F5CBA7;
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(192,57,43,0.12); }
+  .service-icon {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+  }
+  .service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--red-dark);
+    margin-bottom: 0.5rem;
+  }
+  .service-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+  .service-price {
+    margin-top: 1rem;
+    font-weight: 600;
+    color: var(--red);
+    font-size: 0.9rem;
+  }
+
+  /* ─── WHY US ─── */
+  #why { background: var(--cream); }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+  .why-card {
+    text-align: center;
+    padding: 2rem 1rem;
+    border-radius: 16px;
+    background: #fff;
+    border: 1px solid #F5CBA7;
+  }
+  .why-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: var(--red);
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+  .why-card h4 { font-size: 0.95rem; font-weight: 600; color: var(--dark); margin-bottom: 0.4rem; }
+  .why-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+  /* ─── ORDER FORM ─── */
+  #order {
+    background: linear-gradient(135deg, #7B241C 0%, #C0392B 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  #order::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M20 20.5V18H0v5h5v5H0v5h20v-5h15v-5H20v-.5zM0 0h40v15H0V0z'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  #order .section-title { color: #fff; }
+  #order .section-sub { color: rgba(255,255,255,0.75); }
+  #order .section-label { background: rgba(255,255,255,0.15); color: var(--gold-light); }
+
+  .order-form {
+    background: rgba(255,255,255,0.07);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 2.5rem;
+    max-width: 680px;
+    position: relative;
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-group label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.8);
+    letter-spacing: 0.5px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(255,255,255,0.45); }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--gold); }
+  .form-group select option { background: #922B21; color: #fff; }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  .form-submit {
+    margin-top: 1.5rem;
+    background: var(--gold);
+    color: #2C1810;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(212,172,13,0.3);
+  }
+  .form-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(212,172,13,0.45); }
+
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 2rem;
+    color: #fff;
+  }
+  .success-msg h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .success-msg p { color: rgba(255,255,255,0.75); }
+
+  /* ─── CONTACT ─── */
+  #contact { background: #fff; }
+  .contact-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .contact-card {
+    border: 1.5px solid #F5CBA7;
+    border-radius: 16px;
+    padding: 1.75rem;
+    background: var(--cream);
+    display: flex; align-items: flex-start; gap: 1rem;
+  }
+  .contact-icon {
+    width: 48px; height: 48px;
+    background: var(--red-light);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+  .contact-card h4 { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 1px; }
+  .contact-card p { font-size: 0.95rem; font-weight: 500; color: var(--dark); }
+  .contact-card a { color: var(--red); text-decoration: none; }
+  .contact-card a:hover { text-decoration: underline; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.85rem;
+  }
+  footer span { color: var(--gold); }
+
+  /* ─── SCROLL ANIMATIONS ─── */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .form-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2.2rem; }
+  }
+
+  /* ─── DECORATIVE HENNA SVG ─── */
+  .henna-divider {
+    text-align: center;
+    margin: 0.5rem 0 2.5rem;
+    color: var(--gold);
+    font-size: 1.5rem;
+    letter-spacing: 12px;
+    opacity: 0.7;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">🌿 Sweeti Mehndi</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#order">Book Now</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">✦ Professional Mehndi Artist ✦</div>
+  <h1>Beautiful <em>Mehndi</em><br>Designs for You</h1>
+  <p>Bridal, Arabic, Party & Festival Mehndi — at your home or salon. Book your appointment today!</p>
+  <div class="hero-btns">
+    <a href="#order" class="btn-primary">📅 Book Now</a>
+    <a href="#services" class="btn-outline">See Services</a>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <span class="section-label">What We Offer</span>
+    <h2 class="section-title">Our Mehndi Services</h2>
+    <div class="henna-divider">❖ ✦ ❖</div>
+    <div class="services-grid">
+
+      <div class="service-card fade-in">
+        <div class="service-icon">👰</div>
+        <h3>Bridal Mehndi</h3>
+        <p>Full bridal mehndi with intricate patterns on both hands and feet. Perfect for your special day with traditional & modern fusion designs.</p>
+        <div class="service-price">💬 Price on Request</div>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-icon">🌸</div>
+        <h3>Arabic Mehndi</h3>
+        <p>Bold floral Arabic designs with clean lines and beautiful shading. Quick to apply and stains beautifully dark.</p>
+        <div class="service-price">💬 Price on Request</div>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-icon">🎉</div>
+        <h3>Party & Festival Mehndi</h3>
+        <p>Karva Chauth, Diwali, Eid, Teej — get gorgeous mehndi for every celebration and festive occasion.</p>
+        <div class="service-price">💬 Price on Request</div>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-icon">🏠</div>
+        <h3>Home / Salon Visit</h3>
+        <p>We come to your home OR you can visit our studio — your convenience is our priority. Both options available!</p>
+        <div class="service-price">📍 Available Locally</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="container">
+    <span class="section-label">Why Choose Us</span>
+    <h2 class="section-title">Sweeti Mehndi — Quality You Can Trust</h2>
+    <div class="henna-divider">❖ ✦ ❖</div>
+    <div class="why-grid">
+      <div class="why-card fade-in">
+        <div class="why-num">100%</div>
+        <h4>Natural Mehndi</h4>
+        <p>Pure, chemical-free henna for dark stain and skin safety</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-num">✓</div>
+        <h4>Home Service</h4>
+        <p>We come to you — no need to travel on special occasions</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-num">★★★★★</div>
+        <h4>Happy Customers</h4>
+        <p>Trusted by brides, families & clients across the city</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-num">🎨</div>
+        <h4>All Styles</h4>
+        <p>Bridal, Arabic, Rajasthani, Indo-Arabic & more</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER FORM -->
+<section id="order">
+  <div class="container" style="position:relative;">
+    <span class="section-label">Book Your Appointment</span>
+    <h2 class="section-title">Order / Book Now</h2>
+    <p class="section-sub">Fill out the form below and Sweeti will contact you shortly to confirm your booking!</p>
+
+    <div class="order-form fade-in">
+      <!-- Added formal HTML <form> element for correct input validations -->
+      <form id="formArea" onsubmit="submitForm(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Your Name *</label>
+            <input type="text" id="fname" placeholder="Aapka naam likhein" required>
+          </div>
+          <div class="form-group">
+            <label>Mobile Number *</label>
+            <input type="tel" id="fphone" placeholder="WhatsApp number" required>
+          </div>
+          <div class="form-group">
+            <label>Mehndi Type *</label>
+            <select id="ftype" required>
+              <option value="">-- Select --</option>
+              <option>Bridal Mehndi</option>
+              <option>Arabic Mehndi</option>
+              <option>Party / Festival Mehndi</option>
+              <option>Simple Mehndi</option>
+              <option>Other / Custom</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Preferred Date *</label>
+            <input type="date" id="fdate" required>
+          </div>
+          <div class="form-group">
+            <label>Location</label>
+            <select id="floc">
+              <option>At My Home</option>
+              <option>At Studio / Salon</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>City / Area</label>
+            <input type="text" id="fcity" placeholder="Aapka area batayein">
+          </div>
+          <div class="form-group full">
+            <label>Any Special Request?</label>
+            <textarea id="fnote" placeholder="Design preference, timing, ya koi bhi baat..."></textarea>
+          </div>
+        </div>
+        <button type="submit" class="form-submit">✦ Book My Appointment</button>
+      </form>
+      <div class="success-msg" id="successMsg">
+        <div style="font-size:3rem; margin-bottom:1rem;">🎉</div>
+        <h3>Booking Request Sent!</h3>
+        <p>Sweeti will contact you soon on your WhatsApp to confirm the appointment. Thank you! 🌸</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <span class="section-label">Get In Touch</span>
+    <h2 class="section-title">Contact Sweeti</h2>
+    <div class="henna-divider">❖ ✦ ❖</div>
+    <div class="contact-cards">
+
+      <div class="contact-card fade-in">
+        <div class="contact-icon">📱</div>
+        <div>
+          <h4>Call / WhatsApp</h4>
+          <p><a href="tel:8170910037">8170910037</a></p>
+        </div>
+      </div>
+
+      <div class="contact-card fade-in">
+        <div class="contact-icon">📧</div>
+        <div>
+          <h4>Email</h4>
+          <p><a href="mailto:sweetiseth74@gmail.com">sweetiseth74@gmail.com</a></p>
+        </div>
+      </div>
+
+      <div class="contact-card fade-in">
+        <div class="contact-icon">📸</div>
+        <div>
+          <h4>Instagram</h4>
+          <p><a href="https://instagram.com/sweetimehndidesigns" target="_blank">sweetimehndidesigns</a></p>
+        </div>
+      </div>
+
+      <div class="contact-card fade-in">
+        <div class="contact-icon">📍</div>
+        <div>
+          <h4>Service Area</h4>
+          <p>Home Visit & Studio — Both Available</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- WhatsApp CTA -->
+    <div style="text-align:center; margin-top: 1rem;">
+      <a href="https://wa.me/918170910037?text=Namaste%20Sweeti%20ji!%20Mujhe%20mehndi%20booking%20karni%20hai." target="_blank" class="btn-primary" style="display:inline-block; background:var(--red); color:#fff; padding:16px 40px; border-radius:50px; font-weight:600; text-decoration:none; box-shadow: 0 4px 20px rgba(192,57,43,0.35);">
+        💬 WhatsApp pe Book Karein
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <span>Sweeti Mehndi Designs</span> · Made with ❤️ · All Rights Reserved</p>
+  <p style="margin-top:6px;">📱 8170910037 &nbsp;|&nbsp; 📧 sweetiseth74@gmail.com &nbsp;|&nbsp; 📸 sweetimehndidesigns</p>
+</footer>
+
+<script>
+  // Fade-in on scroll
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+  // Form submit repaired with event parameters and validation handlers
+  function submitForm(event) {
+    event.preventDefault(); // Default refresh behavior ko rokta hai
+
+    const name = document.getElementById('fname').value.trim();
+    const phone = document.getElementById('fphone').value.trim();
+    const type = document.getElementById('ftype').value;
+    const date = document.getElementById('fdate').value;
+    const loc = document.getElementById('floc').value;
+    const city = document.getElementById('fcity').value;
+    const note = document.getElementById('fnote').value;
+
+    if(!name || !phone || !type || !date) {
+      alert('Kripya sabhi mandatory (*) fields ko bharein!');
+      return;
+    }
+
+    const msg = `Namaste Sweeti ji! 🌸\n\n*Booking Request:*\n👤 Name: ${name}\n📱 Phone: ${phone}\n🎨 Type: ${type}\n📅 Date: ${date}\n📍 Location: ${loc}${city ? ' — '+city : ''}\n📝 Note: ${note || 'None'}\n\nPlease confirm my appointment!`;
+    const waUrl = `https://wa.me/918170910037?text=${encodeURIComponent(msg)}`;
+    window.open(waUrl, '_blank');
+
+    document.getElementById('formArea').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+  }
+
+  // Set min date to today
+  const dateInput = document.getElementById('fdate');
+  if(dateInput) {
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.min = today;
+  }
+</script>
+</body>
+</html>
