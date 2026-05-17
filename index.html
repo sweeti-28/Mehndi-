@@ -18,6 +18,8 @@
     --dark: #2C1810;
     --text: #4A2C17;
     --muted: #8B5E3C;
+    --success: #27AE60;
+    --danger: #E74C3C;
   }
 
   html { scroll-behavior: smooth; }
@@ -338,6 +340,88 @@
   .contact-card a { color: var(--red); text-decoration: none; }
   .contact-card a:hover { text-decoration: underline; }
 
+  /* ─── ADMIN PANEL STYLES ─── */
+  #admin-section {
+    background: #f4f6f7;
+    border-top: 4px solid var(--red-dark);
+  }
+  .admin-login-box {
+    max-width: 400px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    text-align: center;
+  }
+  .admin-input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+  }
+  .admin-dashboard {
+    display: none;
+  }
+  .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    margin-top: 1.5rem;
+  }
+  .order-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.9rem;
+  }
+  .order-table th, .order-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  .order-table th {
+    background: var(--red-dark);
+    color: #fff;
+    font-weight: 500;
+  }
+  .status-badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  .status-pending { background: #FFEAA7; color: #D4AC0D; }
+  .status-accepted { background: #D4EFDF; color: var(--success); }
+  .status-rejected { background: #FADBD8; color: var(--danger); }
+  
+  .action-btn {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    cursor: pointer;
+    font-size: 0.8rem;
+    margin-right: 5px;
+    font-weight: 500;
+  }
+  .btn-accept { background: var(--success); }
+  .btn-reject { background: #E67E22; }
+  .btn-delete { background: var(--danger); }
+  .btn-logout {
+    background: var(--dark);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    float: right;
+  }
+
   /* ─── FOOTER ─── */
   footer {
     background: var(--dark);
@@ -380,6 +464,7 @@
     <li><a href="#why">Why Us</a></li>
     <li><a href="#order">Book Now</a></li>
     <li><a href="#contact">Contact</a></li>
+    <li><a href="#admin-section">Admin Panel</a></li>
   </ul>
 </nav>
 
@@ -473,7 +558,6 @@
     <p class="section-sub">Fill out the form below and Sweeti will contact you shortly to confirm your booking!</p>
 
     <div class="order-form fade-in">
-      <!-- Added formal HTML <form> element for correct input validations -->
       <form id="formArea" onsubmit="submitForm(event)">
         <div class="form-grid">
           <div class="form-group">
@@ -521,6 +605,7 @@
         <div style="font-size:3rem; margin-bottom:1rem;">🎉</div>
         <h3>Booking Request Sent!</h3>
         <p>Sweeti will contact you soon on your WhatsApp to confirm the appointment. Thank you! 🌸</p>
+        <button onclick="resetForm()" class="btn-primary" style="margin-top:15px; padding:8px 20px; font-size:0.85rem;">Naya Order Karein</button>
       </div>
     </div>
   </div>
@@ -577,6 +662,56 @@
   </div>
 </section>
 
+<!-- ─── ADMIN PANEL SECTION ─── -->
+<section id="admin-section">
+  <div class="container">
+    <span class="section-label" style="background:#d5dbdb; color:var(--dark);">Management</span>
+    <h2 class="section-title">Sweeti Admin Panel 🔐</h2>
+    <div class="henna-divider">❖ ✦ ❖</div>
+
+    <!-- Login Area -->
+    <div class="admin-login-box" id="adminLoginBox">
+      <h3>Admin Login</h3>
+      <p style="font-size:0.85rem; color:var(--muted); margin-bottom:10px;">Orders dekhne ke liye password daalein</p>
+      
+      <!-- type="password" use kiya hai taaki dots (••••) dikhein -->
+      <input type="password" id="adminPassword" class="admin-input" placeholder="Password daalein">
+      
+      <button onclick="loginAdmin()" class="btn-primary" style="width:100%; padding:10px; margin-top:5px;">Login Karein</button>
+    </div>
+
+    <!-- Dashboard Area (Hidden by default) -->
+    <div class="admin-dashboard" id="adminDashboard">
+      <div style="margin-bottom: 1.5rem; overflow: hidden;">
+        <h3 style="display:inline-block;">📋 Sabhi Orders ki List</h3>
+        <button onclick="logoutAdmin()" class="btn-logout">Logout 🚪</button>
+      </div>
+
+      <div class="table-responsive">
+        <table class="order-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Customer Name</th>
+              <th>Phone</th>
+              <th>Mehndi Type</th>
+              <th>Date</th>
+              <th>Location</th>
+              <th>Note</th>
+              <th>Status</th>
+              <th>Actions (CRUD)</th>
+            </tr>
+          </thead>
+          <tbody id="orderTableBody">
+            <!-- JavaScript data will load here -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</section>
+
 <!-- FOOTER -->
 <footer>
   <p>© 2026 <span>Sweeti Mehndi Designs</span> · Made with ❤️ · All Rights Reserved</p>
@@ -590,9 +725,12 @@
   }, { threshold: 0.15 });
   document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
 
-  // Form submit repaired with event parameters and validation handlers
+  // Initialize Orders Array from LocalStorage
+  let orders = JSON.parse(localStorage.getItem('mehndi_orders')) || [];
+
+  // Form submit and LocalStorage saving (CREATE)
   function submitForm(event) {
-    event.preventDefault(); // Default refresh behavior ko rokta hai
+    event.preventDefault();
 
     const name = document.getElementById('fname').value.trim();
     const phone = document.getElementById('fphone').value.trim();
@@ -607,6 +745,22 @@
       return;
     }
 
+    const newOrder = {
+      id: Date.now(),
+      name: name,
+      phone: phone,
+      type: type,
+      date: date,
+      loc: loc + (city ? ' — ' + city : ''),
+      note: note || 'None',
+      status: 'Pending'
+    };
+
+    orders.push(newOrder);
+    localStorage.setItem('mehndi_orders', JSON.stringify(orders));
+
+    renderOrdersTable();
+
     const msg = `Namaste Sweeti ji! 🌸\n\n*Booking Request:*\n👤 Name: ${name}\n📱 Phone: ${phone}\n🎨 Type: ${type}\n📅 Date: ${date}\n📍 Location: ${loc}${city ? ' — '+city : ''}\n📝 Note: ${note || 'None'}\n\nPlease confirm my appointment!`;
     const waUrl = `https://wa.me/918170910037?text=${encodeURIComponent(msg)}`;
     window.open(waUrl, '_blank');
@@ -615,11 +769,100 @@
     document.getElementById('successMsg').style.display = 'block';
   }
 
+  function resetForm() {
+    document.getElementById('formArea').reset();
+    document.getElementById('formArea').style.display = 'block';
+    document.getElementById('successMsg').style.display = 'none';
+  }
+
   // Set min date to today
   const dateInput = document.getElementById('fdate');
   if(dateInput) {
     const today = new Date().toISOString().split('T')[0];
     dateInput.min = today;
+  }
+
+  /* ─── ADMIN & CRUD FUNCTIONS ─── */
+  
+  // Admin Login Handler
+  function loginAdmin() {
+    const passInput = document.getElementById('adminPassword').value;
+    if(passInput === '1234') {
+      document.getElementById('adminLoginBox').style.display = 'none';
+      document.getElementById('adminDashboard').style.display = 'block';
+      
+      // Security: Login होते ही इनपुट बॉक्स का पासवर्ड साफ़ (Clear) कर दिया
+      document.getElementById('adminPassword').value = ''; 
+      
+      renderOrdersTable();
+    } else {
+      alert('Galat Password! Kripya sahi password enter karein.');
+    }
+  }
+
+  // Admin Logout Handler
+  function logoutAdmin() {
+    document.getElementById('adminPassword').value = '';
+    document.getElementById('adminLoginBox').style.display = 'block';
+    document.getElementById('adminDashboard').style.display = 'none';
+  }
+
+  // Render/Read Orders (READ)
+  function renderOrdersTable() {
+    const tbody = document.getElementById('orderTableBody');
+    tbody.innerHTML = '';
+
+    if(orders.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:var(--muted);">Koi order nahi mila.</td></tr>`;
+      return;
+    }
+
+    const reversedOrders = [...orders].reverse();
+
+    reversedOrders.forEach((order, index) => {
+      let statusClass = 'status-pending';
+      if(order.status === 'Accepted') statusClass = 'status-accepted';
+      if(order.status === 'Rejected') statusClass = 'status-rejected';
+
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${index + 1}</td>
+        <td><strong>${order.name}</strong></td>
+        <td><a href="https://wa.me/91${order.phone}" target="_blank" style="color:var(--red); font-weight:600;">${order.phone} 💬</a></td>
+        <td>${order.type}</td>
+        <td>${order.date}</td>
+        <td>${order.loc}</td>
+        <td style="max-width:150px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${order.note}">${order.note}</td>
+        <td><span class="status-badge ${statusClass}">${order.status}</span></td>
+        <td>
+          <button onclick="updateStatus(${order.id}, 'Accepted')" class="action-btn btn-accept" title="Accept">✓ Accept</button>
+          <button onclick="updateStatus(${order.id}, 'Rejected')" class="action-btn btn-reject" title="Reject">✕ Reject</button>
+          <button onclick="deleteOrder(${order.id})" class="action-btn btn-delete" title="Delete">🗑 Delete</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  // Update Status (UPDATE)
+  function updateStatus(id, newStatus) {
+    orders = orders.map(order => {
+      if(order.id === id) {
+        order.status = newStatus;
+      }
+      return order;
+    });
+    localStorage.setItem('mehndi_orders', JSON.stringify(orders));
+    renderOrdersTable();
+  }
+
+  // Delete Order (DELETE)
+  function deleteOrder(id) {
+    if(confirm('Kya aap sach me is order ko delete karna chahte hain?')) {
+      orders = orders.filter(order => order.id !== id);
+      localStorage.setItem('mehndi_orders', JSON.stringify(orders));
+      renderOrdersTable();
+    }
   }
 </script>
 </body>
